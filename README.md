@@ -1,17 +1,21 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/los33r-nocturne-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/los33r-nocturne-light.svg" />
-    <img alt="los33r — Building software that belongs to the people who use it. Original ASCII bat artwork." src="assets/los33r-nocturne-light.svg" width="100%" />
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/los33r-nocturne-dark.svg" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/los33r-nocturne-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/los33r-nocturne-dark.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/los33r-nocturne-light.gif" />
+    <img alt="los33r — Building software that belongs to the people who use it. Original ASCII bat in flight." src="assets/los33r-nocturne-light.gif" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <a href="https://l0s33r.github.io/l0s33r/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/self-link-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/self-link-light.svg" />
-      <img alt="Visit SELF — my interactive personal website" src="assets/self-link-light.svg" width="100%" />
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/self-link-dark.svg" />
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/self-link-light.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="assets/self-link-dark.gif" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/self-link-light.gif" />
+      <img alt="Visit SELF — my interactive personal website with a rotating ASCII pyramid" src="assets/self-link-light.gif" width="100%" />
     </picture>
   </a>
 </p>
