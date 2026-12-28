@@ -1,15 +1,14 @@
 "use strict";
 const $=s=>document.querySelector(s), canvas=$('#artifact'), ctx=canvas.getContext('2d');
 const scenes={
- home:{index:'00 / IDENTITY',caption:'Artifact / live',title:'Digital artifact.'},
- work:{index:'01 / SELECTED WORK',caption:'Artifact / reconstructed'},
- lab:{index:'02 / EXPERIMENTS',caption:'Artifact / fragmented'},
- info:{index:'03 / INFORMATION',caption:'Artifact / calibrated'}
+ home:{index:'00 / IDENTITY',caption:'Artifact / live',title:'los33r.'},
+ work:{index:'01 / PUBLIC WORK',caption:'Artifact / reconstructed'},
+ info:{index:'02 / INFORMATION',caption:'Artifact / calibrated'}
 };
 
-let scene='home', rot=.50, tilt=-.20, targetYaw=0, targetPitch=0, drag=null, width=0,height=0, dpr=1, density=9, fragmentOn=true, spinOn=true, fragment=0, sceneStart=0, transition=null, burst=0, motionTick=0, mouse={x:-1000,y:-1000},time=0,last=0;
+let scene='home', rot=.50, tilt=-.20, targetYaw=0, targetPitch=0, drag=null, width=0,height=0, dpr=1, density=9, fragment=0, sceneStart=0, transition=null, burst=0, motionTick=0, mouse={x:-1000,y:-1000},time=0,last=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduce.matches||!ctx, animation=0, inView=true;
-const pal={home:[238,230,218],work:[180,230,203],lab:[226,191,229],info:[236,213,167]};
+const pal={home:[238,230,218],work:[180,230,203],info:[236,213,167]};
 const verts=[[-1,-.82,-1],[1,-.82,-1],[1,-.82,1],[-1,-.82,1],[0,1.34,0]];
 const faces=[[0,1,4],[1,2,4],[2,3,4],[3,0,4],[3,2,1],[3,1,0]];
 const edges=[[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]];
@@ -31,12 +30,7 @@ function applyScene(next){
  document.body.dataset.scene=scene;$('#sceneIndex').textContent=scenes[scene].index;$('#caption').textContent=scenes[scene].caption;
  document.querySelectorAll('nav a').forEach(a=>a.dataset.route===scene?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#homeCopy').hidden=scene!=='home';const panel=$('#panel');panel.hidden=scene==='home';panel.replaceChildren(renderScene(scene));panel.scrollTop=0;document.body.classList.remove('section-out');
- if(scene==='lab'){
-  const d=$('#density');d.value=density;d.addEventListener('input',()=>{density=Number(d.value);draw(time)});
-  const f=$('#fragment');const s=$('#spin');function update(){f.textContent=fragmentOn?'On':'Off';f.setAttribute('aria-pressed',String(fragmentOn));s.textContent=spinOn?'On':'Off';s.setAttribute('aria-pressed',String(spinOn))}
-  f.addEventListener('click',()=>{fragmentOn=!fragmentOn;update();fragment=fragmentOn?0.8:0;draw(time)});s.addEventListener('click',()=>{spinOn=!spinOn;update()});update();
- }
- if(paused){fragment=scene==='lab'&&fragmentOn?.65:scene==='work'?.18:0;draw(time)}
+ if(paused){fragment=scene==='work'?.18:0;draw(time)}
 }
 window.addEventListener('hashchange',()=>navigate());
 function canAnimate(){return !paused&&!!ctx&&!document.hidden&&inView}
@@ -104,7 +98,7 @@ function draw(t){
   }
   ctx.fillStyle='rgba('+rgb.join(',')+','+alpha.toFixed(2)+')';ctx.fillText(ch,x,y);
  }
- // Independent particles look like a stream breaking away in Lab.
+ // Particles follow the artifact during scene reconstruction.
  if(smooth>.09){
   ctx.font='10px monospace';for(let i=0;i<95;i++){let p=hash(i,8),q=hash(i,19),theta=p*Math.PI*2,r=scale*(.95+q*.85),x=cx+Math.cos(theta+t*.1)*r*smooth,y=cy+Math.sin(theta+t*.1)*r*.72;ctx.fillStyle='rgba('+rgb.join(',')+','+(.10+q*.26)*Math.min(1,smooth*2)+')';ctx.fillText(chars[1+Math.floor(hash(i,Math.floor(t*2))*7)],x,y)}
  }
@@ -119,10 +113,10 @@ function frame(now){
    rot=transition.angle+(progress*progress*(3-2*progress))*1.40;
    if(progress>=.43&&!transition.switched){transition.switched=true;applyScene(transition.to)}
    if(progress>=1){transition=null;burst=0;document.body.classList.remove('transitioning','section-out');$('#signal').textContent='TRANSMISSION ACTIVE';$('#caption').textContent=scenes[scene].caption}
- }else if(!drag&&spinOn)rot+=dt*.15;
+ }else if(!drag)rot+=dt*.15;
  yaw=lerp(yaw,targetYaw,1-Math.exp(-dt*5));pitch=lerp(pitch,targetPitch,1-Math.exp(-dt*5));
- let goal=scene==='lab'&&fragmentOn?.85:scene==='work'?.19:0;fragment=lerp(fragment,goal,1-Math.exp(-dt*4));
+ let goal=scene==='work'?.19:0;fragment=lerp(fragment,goal,1-Math.exp(-dt*4));
  // A 40 fps rendering budget keeps the text effect responsive on slower devices.
  if(now-motionTick>=24){draw(time);motionTick=now}animation=requestAnimationFrame(frame)
 }
-if(!ctx){canvas.hidden=true;$('#artifactFallback').hidden=false;$('#motion').disabled=true;$('#reset').disabled=true}mountIdentityLinks();navigate(true);resize();syncMotion();
+if(!ctx){canvas.hidden=true;$('#artifactFallback').hidden=false;$('#motion').disabled=true;$('#reset').disabled=true}navigate(true);resize();syncMotion();

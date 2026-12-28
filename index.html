@@ -2,31 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SELF — the personal website of los33r.">
+<meta name="description" content="los33r — software projects, quality engineering and personal experiments. Explore the public project catalog and find me elsewhere.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="los33r / SELF — software portfolio">
+<meta property="og:description" content="Software, quality engineering and personal experiments.">
+<meta property="og:url" content="https://l0s33r.github.io/l0s33r/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://l0s33r.github.io/l0s33r/">
 <title>los33r / SELF</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=0.3.1">
+<link rel="stylesheet" href="style.css?v=0.4.0">
 </head>
 <body data-scene="home">
 <div class="field" aria-hidden="true"></div>
 <header><a href="#home" class="brand" aria-label="los33r home"><span class="mark">△</span><span>los33r<span class="dim">/</span>self</span></a>
 <nav aria-label="Main navigation">
-<a data-route="home" href="#home" aria-current="page">Home</a><span>/</span><a data-route="work" href="#work">Work</a><span>/</span><a data-route="lab" href="#lab">Lab</a><span>/</span><a data-route="info" href="#info">Info</a>
-</nav><div class="edition">Personal space <span>v.03.2 / concept</span></div></header>
+<a data-route="home" href="#home" aria-current="page">Home</a><span>/</span><a data-route="work" href="#work">Work</a><span>/</span><a data-route="info" href="#info">Info</a>
+</nav><div class="edition">Personal space <span>v.04 / artifact</span></div></header>
 <main>
 <section class="stage" aria-label="Interactive ASCII pyramid">
 <div class="stage-meta"><span id="sceneIndex">00 / IDENTITY</span><span class="dim" id="signal">TRANSMISSION ACTIVE</span></div>
 <canvas id="artifact" tabindex="0" role="img" aria-label="Animated three-dimensional ASCII pyramid. Use arrow keys to rotate."></canvas>
 <div id="artifactFallback" class="artifact-fallback" hidden><span>△</span><p>Static artifact</p></div>
 <div class="art-caption"><span class="active-dot"></span><span id="caption">Artifact / live</span><span class="sep">·</span><span id="hint">Move or drag to interact</span></div>
-<noscript><div class="no-script">△<p>Enable JavaScript to interact with this artwork.</p></div></noscript>
+<noscript><div class="no-script">△<p>Enable JavaScript to interact with the artwork.</p></div></noscript>
 </section>
+<noscript><section class="no-script-work"><h2>Public projects</h2><p>Developer tools, quality engineering, full-stack applications and systems experiments.</p><ul><li><a href="https://github.com/l0s33r/kilohub">Kilohub</a></li><li><a href="https://github.com/l0s33r/QA-Portfolio">QA Portfolio</a></li><li><a href="https://github.com/l0s33r/psy-booking">psy-booking</a></li><li><a href="https://github.com/l0s33r/Zooffer">Zooffer</a></li><li><a href="https://github.com/l0s33r/Olenevod">Olenevod</a></li><li><a href="https://github.com/l0s33r/stegacrypt">stegacrypt</a></li><li><a href="https://github.com/l0s33r/QuickBackup">QuickBackup</a></li></ul><a href="https://github.com/l0s33r?tab=repositories">Latest public repositories on GitHub</a></section></noscript>
 <section class="panel" id="panel" hidden aria-live="polite"></section>
-<div class="home-copy" id="homeCopy"><p class="eyebrow">A PERSONAL SPACE IN MOTION</p><h1>Digital artifact<span class="dot">.</span></h1><p>Projects, thoughts, experiments, and whatever comes next.</p><a class="explore" href="#work">Explore work</a></div>
+<div class="home-copy" id="homeCopy"><p class="eyebrow">SOFTWARE / QUALITY / EXPERIMENTS</p><h1>los33r<span class="dot">.</span></h1><p>I build software, test how it behaves, and make things that interest me.</p><a class="explore" href="#work">Explore work ↗</a><a class="explore home-info" href="#info">About me ↗</a></div>
 </main>
-<footer><span class="footer-left">SELF / PERSONAL SPACE <span class="dim">·</span> IN PROGRESS</span><div class="foot-middle"><span class="dim">[</span> <button id="reset" title="Reset artifact rotation">Reset view</button> <span class="dim">]</span></div><div class="footer-right"><button id="motion" aria-pressed="false">Pause motion</button><span class="dim">/</span><a href="https://github.com/l0s33r" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
-<script src="content.js?v=0.3.2" defer></script>
-<script src="app.js?v=0.3.1" defer></script>
+<footer><span class="footer-left">SELF / PERSONAL SPACE <span class="dim">·</span> IN PROGRESS</span><div class="foot-middle"><span class="dim">[</span> <button id="reset" title="Reset artifact rotation">Reset view</button> <span class="dim">]</span></div><div class="footer-right"><button id="motion" aria-pressed="false">Pause motion</button><span class="dim">/</span><a href="https://github.com/l0s33r" target="_blank" rel="noopener noreferrer">GitHub</a><span class="dim">/</span><a href="https://t.me/los33333r" target="_blank" rel="noopener noreferrer">Telegram</a><span class="dim">/</span><a href="https://www.youtube.com/@los33333r" target="_blank" rel="noopener noreferrer">YouTube</a><span class="dim">/</span><a href="https://steamcommunity.com/profiles/76561198230001576/" target="_blank" rel="noopener noreferrer">Steam</a></div></footer>
+<script src="content.js?v=0.4.0" defer></script>
+<script src="app.js?v=0.4.0" defer></script>
 </body></html>
