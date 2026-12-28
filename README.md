@@ -6,6 +6,18 @@
   </picture>
 </p>
 
+<p align="center">
+  <a href="https://l0s33r.github.io/l0s33r/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/self-link-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/self-link-light.svg" />
+      <img alt="Visit SELF — my interactive personal website" src="assets/self-link-light.svg" width="100%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center"><a href="https://l0s33r.github.io/l0s33r/"><strong>Explore SELF — my personal website</strong></a></p>
+
 Personal projects at the intersection of web platforms, Telegram automation and local-first developer tooling.
 
 ### 01 / Stack
