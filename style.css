@@ -70,3 +70,13 @@ body[data-scene=work] .panel{justify-content:flex-start}
 button:disabled{visibility:hidden}
 .artifact-fallback p{font-size:12px;letter-spacing:.08em}
 body[data-scene=work] .panel .project .link{max-width:100%;overflow-wrap:anywhere;width:auto}
+
+/* On narrow screens the project list participates in document flow. Keep the
+   artifact and footer from collapsing/overlapping when the catalog is tall. */
+@media(max-width:640px){
+ html,body{height:auto;min-height:100%}
+ body{min-height:100svh}
+ main{flex:1 0 auto}
+ .stage,footer{flex-shrink:0}
+ body:not([data-scene=home]) .stage{flex:0 0 330px;min-height:330px}
+}
