@@ -175,14 +175,11 @@ function renderScene(route) {
     return f;
   }
   if(route==='info') {
-    const f=section('Identity / contact',identity.name,'I build software, care about how systems behave, and like making things that are both useful and interesting. This is my little space on the internet.');
+    const f=section('Identity / contact',identity.name,'This is my little corner of the internet, for the things I make and the things I’m into.');
     const list=el('div','info-list');
     for(const [title,body] of [
-      ['What I build','Web applications, APIs, automation, local tools and experiments.'],
-      ['How I work','I look at the system as a whole: implementation, failure cases, test design, documentation and usability. The projects in Work are the evidence.'],
-      ['What I’m looking for','I’m currently exploring new opportunities in software development and quality engineering.'],
-      ['CV / forthcoming','My résumé will be linked here when the current version is ready.'],
-      ['Experience / to be updated','A more detailed timeline of my work will follow.'],
+      ['What I do','I work with software and data, mostly testing applications, writing Python and SQL, and figuring out why things break.'],
+      ['What I make','Web apps, automation and little tools when I find something worth building.'],
       ['Beyond the code','Music, games, videos and whatever catches my attention.']
     ]){const r=el('div');r.append(el('h2','',title),el('p','',body));list.append(r)}
     f.append(list,el('p','eyebrow social-heading','Find me elsewhere'));
