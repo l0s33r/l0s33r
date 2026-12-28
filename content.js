@@ -8,6 +8,19 @@ const identity = Object.freeze({
   youtube: 'https://www.youtube.com/@los33333r',
   steam: 'https://steamcommunity.com/profiles/76561198230001576/'
 });
+const siteOrigin = 'https://l0s33r.github.io/l0s33r/';
+const pageMeta = Object.freeze({
+  home: {path:'', title:'los33r / SELF — Software, QA & developer tools', description:'Explore los33r’s personal software portfolio: Python, SQL, quality engineering, local-first developer tools, web apps and interactive ASCII art.'},
+  work: {path:'work/', title:'Projects / los33r — QA, software & developer tools', description:'Explore public projects by los33r: QA test automation, SQL and API testing, Kilo CLI orchestration, deduplicated Python backups, PNG steganography and booking systems.'},
+  info: {path:'info/', title:'About los33r / SELF — software & personal projects', description:'los33r (l0s33r on GitHub) works with software and data, testing applications, writing Python and SQL, and making personal projects.'}
+});
+const workIntro = 'Tools, applications and engineering experiments, with source, documentation and the decisions behind them.';
+const infoIntro = 'This is my little corner of the internet, for the things I make and the things I’m into.';
+const infoSections = Object.freeze([
+  ['What I do','I work with software and data, mostly testing applications, writing Python and SQL, and figuring out why things break.'],
+  ['What I make','Web apps, automation and little tools when I find something worth building.'],
+  ['Beyond the code','Music, games, videos and whatever catches my attention.']
+]);
 const socials = Object.freeze([
   ['GitHub', identity.github], ['Telegram', identity.telegram],
   ['YouTube', identity.youtube], ['Steam', identity.steam]
@@ -29,10 +42,6 @@ const curatedProjects = Object.freeze([
    description:'A platform for animal listings, mutual matching and private messaging.',
    details:'A shared API serves the web app, Telegram bot and Mini App. Transactional matching and privacy at the schema level. Local build; external production integrations are tracked separately.',
    tags:'FASTAPI / NEXT.JS / POSTGRESQL / REDIS'},
-  {repo:'Olenevod', name:'Olenevod', category:'Full-stack / commerce',
-   description:'A shared catalog, checkout and order workflow for a storefront and Telegram bot.',
-   details:'A TypeScript monorepo shares its domain core across the website, bot, admin panel and worker. Local demo mode works without third-party credentials. Public proprietary code.',
-   tags:'NEXT.JS / TYPESCRIPT / PRISMA / POSTGRESQL'},
   {repo:'stegacrypt', name:'stegacrypt', category:'Cryptography / experimentation',
    description:'A local CLI and Python library for authenticated encryption embedded in lossless PNG images.',
    details:'Versioned binary framing, bounded image parsing, atomic file publication and compatibility tests. An engineering experiment, not an audited security product or covert-communication system.',
@@ -133,7 +142,7 @@ function projectCard(project,index){
   if(status)top.append(el('span','project-state',status));
   details.append(el('summary','','Engineering notes'),el('p','',project.details));
   const url='https://github.com/'+owner+'/'+encodeURIComponent(project.repo);
-  const a=externalLink('Repository ↗',url);
+  const a=externalLink(project.name+' on GitHub ↗',url);
   item.append(top,el('small','project-category',project.category),el('p','project-description',project.description),
     el('p','tags',project.tags),details);
   if(a)item.append(a);
@@ -166,22 +175,19 @@ function refreshWorkCatalog(){
 }
 function renderScene(route) {
   if(route==='work') {
-    const f=section('Portfolio / public repository index','Made to run','Tools, applications and engineering experiments, with source, documentation and the decisions behind them.');
+    const f=section('Portfolio / public repository index','Made to run',workIntro);
     const status=el('p','catalog-status',catalogLabel());status.id='catalogStatus';status.setAttribute('role','status');
     const list=el('div','project-list');list.id='projectList';drawCatalog(list);
-    f.append(status,list);
+    const index=el('p');const all=externalLink('Latest public repositories ↗',identity.github+'?tab=repositories','explore');if(all)index.append(all);
+    f.append(status,list,index);
     loadCatalog();
     status.textContent=catalogLabel();
     return f;
   }
   if(route==='info') {
-    const f=section('Identity / contact',identity.name,'This is my little corner of the internet, for the things I make and the things I’m into.');
+    const f=section('Identity / contact',identity.name,infoIntro);
     const list=el('div','info-list');
-    for(const [title,body] of [
-      ['What I do','I work with software and data, mostly testing applications, writing Python and SQL, and figuring out why things break.'],
-      ['What I make','Web apps, automation and little tools when I find something worth building.'],
-      ['Beyond the code','Music, games, videos and whatever catches my attention.']
-    ]){const r=el('div');r.append(el('h2','',title),el('p','',body));list.append(r)}
+    for(const [title,body] of infoSections){const r=el('div');r.append(el('h2','',title),el('p','',body));list.append(r)}
     f.append(list,el('p','eyebrow social-heading','Find me elsewhere'));
     const links=el('div','profile-links');
     for(const [label,url] of socials) {

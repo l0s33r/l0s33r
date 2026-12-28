@@ -17,7 +17,46 @@ const cage=[[-1.42,-1.13,-1.42],[1.42,-1.13,-1.42],[1.42,-1.13,1.42],[-1.42,-1.1
 const cageEdges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const hash=(x,y,n=0)=>{let v=Math.sin(x*127.1+y*311.7+n*74.7)*43758.5453;return v-Math.floor(v)};
-function route(){let next=location.hash.slice(1).toLowerCase();return Object.hasOwn(scenes,next)?next:'home'}
+// The static pages own their real URLs. Preserve advance/back and the old hash links.
+const mount=new URL('.',document.currentScript.src);
+const routeUrl=name=>new URL(pageMeta[name].path,mount);
+function route(){
+ const legacy=location.hash.slice(1).toLowerCase();
+ if(Object.hasOwn(scenes,legacy))return legacy;
+ const path=location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/');
+ return Object.keys(pageMeta).find(name=>routeUrl(name).pathname===path)||'home';
+}
+function normalizeLegacy(){
+ const legacy=location.hash.slice(1).toLowerCase();
+ if(Object.hasOwn(scenes,legacy)){history.replaceState(null,'',routeUrl(legacy));}
+}
+function syncMetadata(name){
+ const data=pageMeta[name], url=new URL(data.path,siteOrigin).href;
+ document.title=data.title;
+ for(const [selector,value] of [
+  ['meta[name="description"]',data.description],
+  ['meta[property="og:title"]',data.title],
+  ['meta[property="og:description"]',data.description],
+  ['meta[property="og:url"]',url],
+  ['meta[name="twitter:title"]',data.title],
+  ['meta[name="twitter:description"]',data.description]
+ ]){const node=$(selector);if(node)node.content=value}
+ $('link[rel="canonical"]').href=url;
+}
+function setupNavigation(){
+ for(const link of document.querySelectorAll('a[data-route]')){
+  const name=link.dataset.route;if(!Object.hasOwn(scenes,name))continue;
+  link.href=routeUrl(name).href;
+  link.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target)return;
+   event.preventDefault();
+   const target=routeUrl(name);
+   if(target.pathname!==location.pathname||location.hash||location.search)history.pushState(null,'',target);
+   navigate();
+  });
+ }
+ normalizeLegacy();
+}
 function navigate(initial=false){
  const next=route();if(initial===true||paused||!ctx||document.hidden||!inView){transition=null;burst=0;document.body.classList.remove('transitioning','section-out');applyScene(next);return}
  if(next===scene&&!transition)return;
@@ -26,13 +65,14 @@ function navigate(initial=false){
  $('#caption').textContent='Artifact / reconfiguring';$('#signal').textContent='RECONFIGURING SIGNAL';
 }
 function applyScene(next){
- scene=next;sceneStart=time;
+ scene=next;sceneStart=time;syncMetadata(scene);
  document.body.dataset.scene=scene;$('#sceneIndex').textContent=scenes[scene].index;$('#caption').textContent=scenes[scene].caption;
  document.querySelectorAll('nav a').forEach(a=>a.dataset.route===scene?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#homeCopy').hidden=scene!=='home';const panel=$('#panel');panel.hidden=scene==='home';panel.replaceChildren(renderScene(scene));panel.scrollTop=0;document.body.classList.remove('section-out');
  if(paused){fragment=scene==='work'?.18:0;draw(time)}
 }
-window.addEventListener('hashchange',()=>navigate());
+window.addEventListener('popstate',()=>{normalizeLegacy();navigate()});
+window.addEventListener('hashchange',()=>{normalizeLegacy();navigate()});
 function canAnimate(){return !paused&&!!ctx&&!document.hidden&&inView}
 function stopAnimation(){if(animation){cancelAnimationFrame(animation);animation=0}last=0}
 function updateRendering(){
@@ -119,4 +159,7 @@ function frame(now){
  // A 40 fps rendering budget keeps the text effect responsive on slower devices.
  if(now-motionTick>=24){draw(time);motionTick=now}animation=requestAnimationFrame(frame)
 }
-if(!ctx){canvas.hidden=true;$('#artifactFallback').hidden=false;$('#motion').disabled=true;$('#reset').disabled=true}navigate(true);resize();syncMotion();
+setupNavigation();
+if(ctx){canvas.hidden=false;$('#artifactFallback').hidden=true;$('#motion').disabled=false;$('#reset').disabled=false}
+else{canvas.hidden=true;$('#artifactFallback').hidden=false;$('#motion').disabled=true;$('#reset').disabled=true}
+navigate(true);resize();syncMotion();
