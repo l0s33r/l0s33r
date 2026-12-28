@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/nocturne-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/nocturne-light.svg" />
-    <img alt="devilnevecry — Building software that belongs to the people who use it. Original ASCII moth artwork." src="assets/nocturne-light.svg" width="100%" />
+    <img alt="los33r — Building software that belongs to the people who use it. Original ASCII moth artwork." src="assets/nocturne-light.svg" width="100%" />
   </picture>
 </p>
 
@@ -28,9 +28,9 @@ Personal projects at the intersection of web platforms, Telegram automation and 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/devilnevecry/devilnevecry/refs/heads/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/devilnevecry/devilnevecry/refs/heads/output/github-contribution-grid-snake.svg" />
-    <img alt="Animated GitHub contribution activity" src="https://raw.githubusercontent.com/devilnevecry/devilnevecry/refs/heads/output/github-contribution-grid-snake.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/l0s33r/l0s33r/refs/heads/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/l0s33r/l0s33r/refs/heads/output/github-contribution-grid-snake.svg" />
+    <img alt="Animated GitHub contribution activity" src="https://raw.githubusercontent.com/l0s33r/l0s33r/refs/heads/output/github-contribution-grid-snake.svg" width="100%" />
   </picture>
 </p>
 
