@@ -48,6 +48,6 @@ Personal projects at the intersection of web platforms, Telegram automation and 
 
 ### 04 / Elsewhere
 
-[YouTube / @los33333r](https://www.youtube.com/@los33333r)
+[YouTube / @los33333r](https://www.youtube.com/@los33333r) · [Telegram / irl los33r](https://t.me/los33333r)
 
 <sub>Less noise. More finished work.</sub>
