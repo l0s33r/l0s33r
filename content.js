@@ -11,7 +11,7 @@ const identity = Object.freeze({
 const siteOrigin = 'https://l0s33r.github.io/l0s33r/';
 const pageMeta = Object.freeze({
   home: {path:'', title:'los33r / SELF — Software, QA & developer tools', description:'Explore los33r’s personal software portfolio: Python, SQL, quality engineering, local-first developer tools, web apps and interactive ASCII art.'},
-  work: {path:'work/', title:'Projects / los33r — QA, software & developer tools', description:'Explore public projects by los33r: QA test automation, SQL and API testing, Kilo CLI orchestration, deduplicated Python backups, PNG steganography and booking systems.'},
+  work: {path:'work/', title:'Projects / los33r — QA, software & developer tools', description:'Explore public projects by los33r: QA automation, SQL testing, developer tools, deduplicated backups, WireGuard configuration and playlist metadata utilities.'},
   info: {path:'info/', title:'About los33r / SELF — software & personal projects', description:'los33r (l0s33r on GitHub) works with software and data, testing applications, writing Python and SQL, and making personal projects.'}
 });
 const workIntro = 'Tools, applications and engineering experiments, with source, documentation and the decisions behind them.';
@@ -42,6 +42,14 @@ const curatedProjects = Object.freeze([
    description:'A platform for animal listings, mutual matching and private messaging.',
    details:'A shared API serves the web app, Telegram bot and Mini App. Transactional matching and privacy at the schema level. Local build; external production integrations are tracked separately.',
    tags:'FASTAPI / NEXT.JS / POSTGRESQL / REDIS'},
+  {repo:'warp-config', name:'WARP Config', category:'Networking / browser tool',
+   description:'A local-first WireGuard profile composer for authorized Cloudflare WARP tunnel settings.',
+   details:'Import, validate and export WireGuard configuration in the browser. No accounts, uploads or tracking; obtain required tunnel parameters through authorized providers.',
+   tags:'WIREGUARD / CLOUDFLARE WARP / JAVASCRIPT',site:'https://l0s33r.github.io/warp-config/'},
+  {repo:'playlist-bridge', name:'Playlist Bridge', category:'Music / browser tool',
+   description:'A free, local-first playlist metadata migration workspace for Spotify, Apple Music and Yandex Music.',
+   details:'Import playlist metadata, compare track lists and export a migration-ready result. Service-specific import capabilities depend on the destination; no audio downloads.',
+   tags:'PLAYLISTS / CSV / ISRC / JAVASCRIPT',site:'https://l0s33r.github.io/playlist-bridge/'},
   {repo:'stegacrypt', name:'stegacrypt', category:'Cryptography / experimentation',
    description:'A local CLI and Python library for authenticated encryption embedded in lossless PNG images.',
    details:'Versioned binary framing, bounded image parsing, atomic file publication and compatibility tests. An engineering experiment, not an audited security product or covert-communication system.',
@@ -51,8 +59,10 @@ const curatedProjects = Object.freeze([
    details:'SHA-256 object reuse, scoped retention, explicit garbage collection, portable paths and atomic publication. A dependency-free Python CLI.',
    tags:'PYTHON / SHA-256 / DEDUPLICATION / CLI'}
 ]);
-const allowedHosts = new Set(['github.com','t.me','www.youtube.com','steamcommunity.com']);
+const allowedHosts = new Set(['github.com','l0s33r.github.io','t.me','www.youtube.com','steamcommunity.com']);
 const owner = 'l0s33r';
+// Never show a project the owner has asked to keep private, even if a public response is stale.
+const excludedRepoIds=new Set(['1496030351']);
 const apiOrigin = 'https://api.github.com';
 const repoPattern = /^[A-Za-z0-9_.-]{1,100}$/;
 const boundedText = (value,max) => typeof value==='string'?value.trim().slice(0,max):'';
@@ -62,7 +72,7 @@ function validRepo(row) {
   return row && typeof row==='object' && row.private===false && row.visibility==='public' &&
     typeof row.owner?.login==='string' && row.owner.login.toLowerCase()===owner &&
     typeof row.name==='string' && repoPattern.test(row.name) && row.name!=='.' && row.name!=='..' &&
-    row.name.toLowerCase()!==owner;
+    row.name.toLowerCase()!==owner && !excludedRepoIds.has(String(row.id));
 }
 function assembleCatalog(rows) {
   const actual = new Map();
@@ -146,6 +156,7 @@ function projectCard(project,index){
   item.append(top,el('small','project-category',project.category),el('p','project-description',project.description),
     el('p','tags',project.tags),details);
   if(a)item.append(a);
+  if(project.site){const site=externalLink('Open '+project.name+' ↗',project.site);if(site)item.append(site)}
   return item;
 }
 function drawCatalog(container){
