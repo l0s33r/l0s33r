@@ -4,7 +4,7 @@
 const identity = Object.freeze({
   name: 'los33r',
   github: 'https://github.com/l0s33r',
-  telegram: null
+  telegram: 'https://t.me/los33333r'
 });
 const projects = Object.freeze([
   {name:'Kilohub', category:'Developer tooling / local-first',
@@ -72,14 +72,14 @@ function renderScene(route) {
     ]){const r=el('div');r.append(el('strong','',title),el('p','',text));list.append(r)}
     f.append(list);
     const links=el('p','profile-links');
-    for(const [label,url] of [['GitHub profile',identity.github],['Telegram channel',identity.telegram]]) {
+    for(const [label,url] of [['GitHub profile',identity.github],['Telegram / irl los33r',identity.telegram]]) {
       const a=externalLink(label,url,'explore');if(a)links.append(a);
     }
     f.append(links);return f;
   }
   return document.createDocumentFragment();
 }
-// Telegram is deliberately hidden until the owner supplies the real URL.
+// Mount the verified public channel link in the footer.
 function mountIdentityLinks(){
   const footer=document.querySelector('.footer-right');
   const channel=externalLink('Telegram',identity.telegram,'telegram-link');
