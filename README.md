@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/los33r-nocturne-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/los33r-nocturne-light.svg" />
-    <img alt="los33r — Building software that belongs to the people who use it. Original ASCII moth artwork." src="assets/los33r-nocturne-light.svg" width="100%" />
+    <img alt="los33r — Building software that belongs to the people who use it. Original ASCII bat artwork." src="assets/los33r-nocturne-light.svg" width="100%" />
   </picture>
 </p>
 
