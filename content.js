@@ -11,7 +11,7 @@ const identity = Object.freeze({
 const siteOrigin = 'https://l0s33r.github.io/l0s33r/';
 const pageMeta = Object.freeze({
   home: {path:'', title:'los33r / SELF — Software, QA & developer tools', description:'Explore los33r’s personal software portfolio: Python, SQL, quality engineering, local-first developer tools, web apps and interactive ASCII art.'},
-  work: {path:'work/', title:'Projects / los33r — QA, software & developer tools', description:'Explore public projects by los33r: QA automation, SQL testing, developer tools, deduplicated backups, WireGuard configuration and playlist metadata utilities.'},
+  work: {path:'work/', title:'Projects / los33r — QA, software & developer tools', description:'Public software by los33r: QA automation, SQL, HAR sanitization, developer tools, WireGuard configuration, playlist migration, PC energy monitoring and backups.'},
   info: {path:'info/', title:'About los33r / SELF — software & personal projects', description:'los33r (l0s33r on GitHub) works with software and data, testing applications, writing Python and SQL, and making personal projects.'}
 });
 const workIntro = 'Tools, applications and engineering experiments, with source, documentation and the decisions behind them.';
@@ -34,6 +34,10 @@ const curatedProjects = Object.freeze([
    description:'Practical test design, API and database testing, UI automation and performance testing.',
    details:'Reproducible cases, bug reports, SQL queries, test data, log analysis, accessibility checks and real CI evidence.',
    tags:'PYTHON / PYTEST / PLAYWRIGHT / SQL / POSTMAN'},
+  {repo:'har-scrub', name:'HAR/SCRUB', category:'Quality engineering / browser tool',
+   description:'A local HTTP Archive viewer, network trace sanitizer and bug-report summary builder.',
+   details:'Inspect requests, filter errors or slow traces, edit redaction rules and export reviewed HAR or bug-report excerpts in the browser. Review before sharing; sanitization is not an anonymity guarantee.',
+   tags:'HAR / QA / HTTP / JAVASCRIPT',site:'https://l0s33r.github.io/har-scrub/'},
   {repo:'psy-booking', name:'psy-booking', category:'Full-stack / booking',
    description:'A consultation booking website and messaging bots that share a single schedule.',
    details:'SQLite uniqueness prevents double bookings; request revisions guard against stale availability. Shared conversation logic supports Telegram, VK and MAX.',
@@ -54,6 +58,10 @@ const curatedProjects = Object.freeze([
    description:'A local CLI and Python library for authenticated encryption embedded in lossless PNG images.',
    details:'Versioned binary framing, bounded image parsing, atomic file publication and compatibility tests. An engineering experiment, not an audited security product or covert-communication system.',
    tags:'PYTHON / AES-GCM / RSA / PNG'},
+  {repo:'wattwatch', name:'WattWatch', category:'Desktop / energy monitoring',
+   description:'An offline PC energy monitor and electricity cost calculator for Windows and Linux.',
+   details:'Inspect available hardware sensor domains, model wall power with explicit assumptions, compare Russian tariff examples or manual prices, and keep local SQLite interval history. Estimates are not measured whole-PC wall watts.',
+   tags:'PYTHON / TK / PSUTIL / SQLITE',download:'https://github.com/l0s33r/wattwatch/releases/latest'},
   {repo:'QuickBackup', name:'QuickBackup', category:'Systems / storage',
    description:'A local content-addressed backup repository with immutable snapshots and checked restoration.',
    details:'SHA-256 object reuse, scoped retention, explicit garbage collection, portable paths and atomic publication. A dependency-free Python CLI.',
@@ -157,6 +165,7 @@ function projectCard(project,index){
     el('p','tags',project.tags),details);
   if(a)item.append(a);
   if(project.site){const site=externalLink('Open '+project.name+' ↗',project.site);if(site)item.append(site)}
+  if(project.download){const download=externalLink('Download '+project.name+' ↗',project.download);if(download)item.append(download)}
   return item;
 }
 function drawCatalog(container){
