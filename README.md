@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/nocturne-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/nocturne-light.svg" />
-    <img alt="los33r — Building software that belongs to the people who use it. Original ASCII moth artwork." src="assets/nocturne-light.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/los33r-nocturne-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/los33r-nocturne-light.svg" />
+    <img alt="los33r — Building software that belongs to the people who use it. Original ASCII moth artwork." src="assets/los33r-nocturne-light.svg" width="100%" />
   </picture>
 </p>
 
