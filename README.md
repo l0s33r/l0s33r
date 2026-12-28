@@ -22,7 +22,11 @@
 
 <p align="center"><a href="https://l0s33r.github.io/l0s33r/"><strong>Explore SELF — my personal website</strong></a></p>
 
-Personal projects at the intersection of web platforms, Telegram automation and local-first developer tooling.
+Software, quality engineering and personal projects by **los33r** (@l0s33r). I build web platforms, test applications and APIs, work with Python and SQL, and make local-first developer tools.
+
+[Public projects & engineering notes](https://l0s33r.github.io/l0s33r/work/) · [About SELF](https://l0s33r.github.io/l0s33r/info/)
+
+Selected public work: [QA automation and SQL portfolio](https://github.com/l0s33r/QA-Portfolio) · [Kilo CLI orchestration](https://github.com/l0s33r/kilohub) · [QuickBackup snapshots](https://github.com/l0s33r/QuickBackup) · [stegacrypt PNG encryption experiment](https://github.com/l0s33r/stegacrypt).
 
 ### 01 / Stack
 
