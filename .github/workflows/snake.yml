@@ -4,15 +4,27 @@ on:
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/snake.yml"
+      - "scripts/ascii_snake.py"
+      - "scripts/test_ascii_snake.py"
 
 permissions:
   contents: write
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
 
 jobs:
   generate-snake:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test ASCII renderer
+        run: python3 -m unittest discover -s scripts -v
       - name: Generate Snake SVG
         uses: Platane/snk/svg-only@v3
         with:
@@ -20,6 +32,8 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#9a4540&color_dots=#ebebe6,#cccac4,#a6a49e,#787873,#454845
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#c36b66&color_dots=#161b22,#333538,#555a5a,#818685,#b7bcb8
+      - name: Apply ASCII artwork
+        run: python3 scripts/ascii_snake.py dist
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
