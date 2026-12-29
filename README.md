@@ -8,6 +8,8 @@
   </picture>
 </p>
 
+<p align="center">English · <a href="README.ru.md">Русский</a></p>
+
 <p align="center">
   <a href="https://l0s33r.github.io/l0s33r/">
     <picture>
